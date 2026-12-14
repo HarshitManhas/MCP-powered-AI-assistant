@@ -1,0 +1,25 @@
+{
+  "name": "relay",
+  "version": "1.0.0",
+  "description": "Relay sales assistant with MCP, Groq and Postgres",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node sheets-test.mjs && node groq-test.mjs && node delivery-test.mjs && node test.mjs && node studio-test.mjs",
+    "start": "node --use-env-proxy server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "lucide-static": "^1.91.0",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "playwright": "^1.66.0",
+    "zod": "^3.25.76"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

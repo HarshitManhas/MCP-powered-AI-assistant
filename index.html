@@ -1,0 +1,93 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Relay — Assistant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;color:#282724;font:14px Arial,sans-serif;background:#fffefc}aside{width:248px;background:#f7f6f2;border-right:1px solid #eae8e1;padding:25px 16px 15px;display:flex;flex-direction:column;flex-shrink:0;height:100dvh}button,textarea{font:inherit;color:inherit;border:none;background:none}button{cursor:pointer;display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:9px;text-align:left}button:hover{background:#eceae5}img{width:18px;opacity:.76}.brand{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:-1px;font-size:24px;margin:0 10px 30px}.logo{display:flex;gap:3px;transform:skew(-22deg);align-items:center}.logo i{background:#eb643c;width:7px;height:24px;border-radius:4px}.logo i:first-child{height:15px}.logo i:last-child{height:19px}#fresh{background:white;border:1px solid #dfded8;box-shadow:0 2px 3px #2221;margin-bottom:20px}small{color:#817e77;font-size:12px}aside small{margin-left:auto}.active{background:#eae8e2;font-weight:600}.label{margin:32px 12px 10px;color:#88857c;font-size:12px}#recent{overflow:auto;flex:1}#recent button{display:block;width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#605f59}footer{border-top:1px solid #e4e2dc;padding:18px 8px 4px;display:flex;align-items:center;gap:11px;line-height:20px}.avatar{background:#f9ddcc;border-radius:50%;padding:8px;color:#99442b}
+main{flex:1;min-width:0;height:100dvh;overflow:auto}header{display:flex;align-items:center;gap:10px;padding:15px 27px;font-weight:600;position:sticky;top:0;background:#fffefcf5;z-index:2}#status{margin-left:auto;font-size:12px;font-weight:400;border:1px solid #e8e6df;border-radius:24px;padding:8px 13px;color:#555650}#status:before{content:'';width:7px;height:7px;border-radius:50%;background:#399a71;box-shadow:0 0 0 3px #e3f5ed}
+section{width:min(736px,91%);margin:auto}#welcome{text-align:center;padding-top:max(32px,calc(40dvh - 220px))}svg{width:210px;display:block;margin:auto}h1{font:normal clamp(32px,4vw,50px) Georgia;letter-spacing:-1.9px;margin:17px 0 32px}form{background:white;border:1px solid #dad8d2;border-radius:22px;padding:20px;box-shadow:0 7px 22px #49341b0c,0 2px 5px #49341b08}textarea{width:100%;outline:none;resize:none;font-size:16px;line-height:24px;height:70px}textarea::placeholder{color:#979690}.row{display:flex;align-items:center;gap:8px}.row button{font-size:13px;padding:8px 10px;gap:7px;border:1px solid #ebe9e4;border-radius:20px}.row img{width:16px}#send{margin-left:auto;background:#ed6741;border:none;padding:10px}#send img{filter:invert();opacity:1;width:20px}#send:hover{background:#cf502e}#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}#cards button{display:block;border:1px solid #e8e6df;padding:17px;border-radius:15px;font-size:14px;line-height:21px}#cards img:first-child{display:block;width:32px;padding:7px;border-radius:9px;background:#ffdbca;margin-bottom:13px}#cards button:nth-child(2) img:first-child{background:#d6e7fa}#cards button:last-child img:first-child{background:#d9ede2}#cards img:last-child{float:right;width:15px;opacity:.4}#hint{text-align:center;color:#86847d;font-size:12px;margin:26px 0}dialog{width:min(480px,95%);border:none;border-radius:20px;padding:24px;max-height:75vh}dialog::backdrop{background:#24201844}dialog button{width:100%}#close{float:right;width:auto}article{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:28px 0}article b{display:block;background:#f5f3ef;padding:12px 18px;border-radius:18px;width:fit-content;margin:0 0 24px auto}article small{display:block;margin-top:15px}a{color:#b64b2a}body.hide aside{display:none}[hidden]{display:none!important}
+@media(max-width:760px){aside{position:fixed;z-index:5;box-shadow:0 0 0 100vw #0003}header{padding:10px}#cards{grid-template-columns:1fr;gap:8px}#cards button{padding:10px;display:flex;justify-content:flex-start}#cards img:first-child{margin:0}#cards img:last-child{margin-left:auto}#welcome{padding-top:5vh}svg{width:160px}.row small{font-size:10px}}
+#panel{width:min(92%,920px);padding:3vh 0 50px}.top,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top{justify-content:space-between}#panel h1{margin:6px 0;font-size:40px}#note{color:#746e66;margin:8px 0 24px}#panel input,#panel select,.actions button{background:white;border:1px solid #dedcd5;padding:10px;border-radius:10px;font:inherit;color:inherit}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}#stats div,.plot{border:1px solid #e7e3db;padding:20px;border-radius:16px;background:white}#stats strong{display:block;font-size:clamp(17px,1.7vw,24px);letter-spacing:-.6px;margin-top:11px}#stats div:first-child{background:#243432;color:white}#stats div:first-child small{color:#d8e6df}.plot{margin:18px 0}.plot h3{font:24px Georgia;margin:0}#chart{margin:18px 0}#chart button{width:100%;padding:12px 0}#chart span{width:22%;overflow-wrap:anywhere}#chart div{flex:1;background:#f6eee9;border-radius:6px}#chart i{display:block;background:#eb734f;height:16px;border-radius:6px}#chart strong{width:110px;text-align:right}button.primary,.actions .primary{background:#c94722;color:white}button.primary img{filter:invert(1);opacity:1}.actions button:hover,.primary:hover{opacity:.8}#advice{white-space:pre-wrap;line-height:1.7;margin-top:10px}.plot button{padding-left:0;font-weight:600}button:disabled{opacity:.65}#logout[hidden]{display:none}@media(max-width:1000px){#stats{grid-template-columns:1fr 1fr}#stats div{padding:12px}}@media(max-width:460px){.plot{padding:14px}#chart strong{width:90px}#chart button{font-size:12px}#panel h1{font-size:32px}}
+</style>
+<aside><div class=brand><span class=logo><i></i><i></i><i></i></span>Relay</div>
+<button id=fresh data-i=plus>New chat <small>Ctrl K</small></button>
+<button class=active id=home data-i=messages-square>Assistant</button><button id=dash data-i=chart-column>Dashboard</button><button id=reports data-i=files>Reports</button><button id=tools data-i=blocks>Tools <small id=count></small></button>
+<div class=label>Recent chats</div><div id=recent></div><button hidden id=logout data-i=log-out>Sign out</button><footer><span class=avatar>LW</span><div>Local workspace<br><small id=mode></small></div></footer></aside>
+<main><header><button id=toggle aria-label="Toggle sidebar" data-i=panel-left></button><span id=heading>Assistant</span><button id=status>Connecting</button></header>
+<section id=panel hidden>
+<div class=top><h1>Sales overview</h1><input id=period type=month aria-label="Report month"></div>
+<div id=note></div>
+<div id=results hidden>
+<div id=stats></div>
+<div class=plot>
+<div class=top><h3>Revenue breakdown</h3><select id=dimension aria-label="Group revenue by"><option value=region>Region</option><option value=product>Product</option><option value=channel>Channel</option></select></div>
+<div id=chart></div><small id=share></small>
+</div>
+<div class=actions><button class=primary data-action=pdf data-i=download>Download PDF</button><button data-action=slack data-i=send>Send to Slack</button><button data-action=sheets data-i=sheet>Append to Sheets</button></div>
+<div class=plot><button data-action=insight data-i=sparkles>Get AI recommendations</button><small>Groq receives this month’s grouped sales figures and previous revenue.</small><div id=advice aria-live=polite></div></div>
+</div></section>
+<section id=chat>
+<div id=welcome><svg viewBox="0 0 240 90" id=wave></svg><h1>What can I help with?</h1></div>
+<div id=thread></div>
+<form><textarea required maxlength=2000 aria-label="Message Relay" placeholder="Ask Relay to analyze data, create a report, or explore your tools…"></textarea><div class=row><button type=button id=pick data-i=sliders-horizontal>Tools</button><small id=source></small><button id=send data-i=arrow-up aria-label=Send></button></div></form>
+<div id=cards></div><div id=hint></div></section></main>
+<dialog><button id=close data-i=x aria-label=Close></button><h2></h2><div id=list></div></dialog>
+<script>
+const $=s=>document.querySelector(s),el=t=>document.createElement(t),icon=n=>'<img alt="" src="/icons/'+n+'.svg">',input=$('textarea'),modal=$('dialog'),mobile=()=>innerWidth<=760
+if(mobile())document.body.classList.add('hide')
+document.querySelectorAll('[data-i]').forEach(b=>b.innerHTML=icon(b.dataset.i)+b.innerHTML)
+for(let i=0;i<38;i++){
+ const t=i/37
+ $('#wave').innerHTML+='<path fill="none" stroke="hsl('+(12+t*14)+' 88% '+(58+t*15)+'%)" stroke-width="1" d="M2 60 C48 60 54 '+(-60+180*t)+' 117 '+(46+15*t)+' S186 '+(-30+120*t)+' 238 54"/>'
+}
+let chats=JSON.parse(localStorage.relay||'[]'),chat=[],catalog,busy=false
+function button(parent,text,action){let b=el('button');b.textContent=text;b.onclick=action;parent.append(b);return b}
+for(const [i,title,q] of [['chart-no-axes-combined','Monthly sales report','Analyze last month’s sales and create a report.'],['globe','Regional breakdown','Compare revenue by region last month'],['package','Top products','Rank products by revenue last month']]){
+ const b=button($('#cards'),title,()=>{input.value=q;$('form').requestSubmit()})
+ b.innerHTML=icon(i)+title+icon('arrow-up-right')
+}
+function hide(){if(mobile())document.body.classList.add('hide')}
+$('#toggle').onclick=()=>document.body.classList.toggle('hide')
+$('main').addEventListener('click',e=>{if(!e.target.closest('#toggle'))hide()})
+$('#home').onclick=()=>{hide();input.focus()}
+$('#fresh').onclick=()=>{if(!busy){chat=[];input.value='';render();hide();input.focus()}}
+document.onkeydown=e=>{if(e.ctrlKey&&e.key==='k'){e.preventDefault();$('#fresh').click()}}
+function download(parent,r){
+ const a=el('a');a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(r.answer);a.download='Sales-'+r.period+'.txt';a.textContent='Download sales report · '+r.period;parent.append(a,el('br'))
+}
+function render(){
+ $('#recent').replaceChildren();$('#thread').replaceChildren()
+ $('#welcome').hidden=$('#cards').hidden=!!chat.length
+ for(const c of chats)button($('#recent'),c[0].q,()=>{if(!busy){chat=c;render();hide()}})
+ if(!chats.length)$('#recent').innerHTML='<small style="padding:12px">No conversations yet</small>'
+ for(const r of chat){
+ let a=el('article'),b=el('b');b.textContent=r.q;a.append(b,r.answer,el('br'))
+ if(r.report)download(a,r)
+ if(r.names){let s=el('small');s.textContent='Tools used · '+r.names.join(', ');a.append(s)}
+ $('#thread').append(a)
+ }
+ $('main').scrollTop=$('main').scrollHeight
+}
+render()
+function show(title){
+ hide();$('h2').textContent=title;$('#list').replaceChildren();modal.showModal()
+}
+$('#close').onclick=()=>modal.close()
+$('#reports').onclick=()=>{show('Reports');for(const r of chats.flat().filter(r=>r.report))download($('#list'),r);if(!$('#list').children.length)$('#list').textContent='Create a sales report to see it here.'}
+$('#tools').onclick=$('#status').onclick=$('#pick').onclick=()=>{show('MCP tools');for(const t of catalog?.tools||[])button($('#list'),t.name+' — '+t.description,()=>{input.value=t.name==='create_report'?'Create a sales report':t.name;modal.close();input.focus()})}
+fetch('/tools').then(r=>r.json()).then(c=>{
+ catalog=c;$('#logout').hidden=!c.auth;$('#count').textContent=c.tools.length;$('#status').textContent='MCP connected';$('#source').textContent=c.source;$('#mode').textContent=c.live?'Groq planner':'Local planner';$('#hint').textContent=c.tools.length+' tools available · '+(c.live?'Groq':'Local')+' planning'
+}).catch(()=>$('#status').textContent='Offline')
+input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}}
+$('form').onsubmit=async e=>{
+ e.preventDefault();const q=input.value.trim();if(!q||busy)return
+ busy=true;input.value='';$('#send').disabled=true
+ const prev=chat.findLast(r=>r.period),previous=prev&&{period:prev.period,names:prev.names,q:prev.q}
+ const r={q,answer:'Running tools…'};chat.push(r);render()
+ try{Object.assign(r,await(await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,previous})})).json())}catch{r.answer='Connection failed. Please retry.'}
+ if(r.fallback){
+ $('#mode').textContent='Local planner'
+ $('#hint').textContent='Groq rejected the API key. Using local planning.'
+ }
+ chats=[chat,...chats.filter(c=>c!==chat)].slice(0,30)
+ busy=false;$('#send').disabled=false;render();input.focus()
+ try{localStorage.relay=JSON.stringify(chats)}catch{$('#hint').textContent='Browser storage full. Chat unsaved.'}
+}
+</script><script src="/dashboard.js"></script></html>

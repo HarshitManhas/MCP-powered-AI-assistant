@@ -1,0 +1,8 @@
+*
+!package*.json
+!index.html
+!server.mjs
+!studio.mjs
+!sheets.mjs
+!neon.mjs
+!dashboard.js
